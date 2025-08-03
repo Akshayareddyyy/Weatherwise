@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up</title>
+  <style>
+   body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: 
+
+    
+    url('https://images.pexels.com/photos/33155025/pexels-photo-33155025.jpeg?_gl=1*bhps3a*_ga*MTM3OTcxMTg5Ni4xNzQzNDMxODUz*_ga_8JE65Q40S6*czE3NTM3OTgxNjAkbzE0JGcxJHQxNzUzNzk4NTcxJGozNyRsMCRoMA..') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: flex-end;
+  margin-right: 10vw;
+  align-items: center;
+  height: 100vh;
+  color: #fff;
+}
+
+    .signup-container {
+      background-color: #fff;
+      color: #c3baca;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #667eea;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #5a67d8;
+    }
+
+    .bottom-text {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .bottom-text a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .bottom-text a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h2>Create an Account</h2>
+    <form id="signupForm">
+      <input type="text" id="username" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit">Sign Up</button>
+    </form>
+    <div class="bottom-text">
+      Already have an account? <a href="login.html">Login here</a>
+    </div>
+  </div>
+
+  <script>
+    const signupForm = document.getElementById("signupForm");
+    signupForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("username").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      const res = await fetch("http://localhost:3000/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ username, email, password }) // <-- changed username to name
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        alert("Signup successful! Redirecting to login...");
+        window.location.href = "login.html"; // ✅ Redirect
+      } else {
+        alert("Signup failed: " + data.message);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">   
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Web Page</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Swiper CSS -->
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+/>
+
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <span>🌙WeatherWise</span>
+    </div>
+    <nav class="nav">
+      <a href="#home">Home</a>
+      
+      <a href="#weather-news">News</a>
+     
+       <a href="#about-detective-row">About</a>
+         <a href="#" id="logoutBtn" style="color:#ff4d4f;font-weight:bold;">Logout</a> <!-- Logout button -->
+    </nav>
+  </header>
+  <div class="carousel" >
+    <div class="carousel-overlay">
+ <h1>Welcome to WeatherWise 🌍</h1>
+  <p>
+    Your smart companion for real-time weather, air quality, and environmental insights.
+  </p>
+  <p>
+    📡 Get live forecasts, 🌫️ check air pollution levels, and 🧠 play our Weather Detective mini-game!
+  </p>
+  <p>
+    Designed for explorers, commuters, and planners — stay ahead of the storm, heat, or haze.
+  </p>
+  <a href="#weather-section" class="hero-button">🔎 Check Today’s Weather</a>
+
+</div>
+
+<div class="swiper mySwiper weather-carousel">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide">
+      <img src="https://images.pexels.com/photos/912364/pexels-photo-912364.jpeg?_gl=1*1v552m6*_ga*MTM3OTcxMTg5Ni4xNzQzNDMxODUz*_ga_8JE65Q40S6*czE3NTM2MTc4OTYkbzEyJGcxJHQxNzUzNjE4MDY0JGoyMSRsMCRoMA.." alt="Sunny Day" />
+    </div>
+    <div class="swiper-slide">
+      <img src="https://images.pexels.com/photos/1384901/pexels-photo-1384901.jpeg?_gl=1*15uotjn*_ga*MTM3OTcxMTg5Ni4xNzQzNDMxODUz*_ga_8JE65Q40S6*czE3NTM2MTc4OTYkbzEyJGcxJHQxNzUzNjE4MDMzJGo1MiRsMCRoMA.." alt="Cloudy" />
+    </div>
+    <div class="swiper-slide">
+      <img src="https://images.pexels.com/photos/39811/pexels-photo-39811.jpeg?_gl=1*z6dmli*_ga*MTM3OTcxMTg5Ni4xNzQzNDMxODUz*_ga_8JE65Q40S6*czE3NTM2MTc4OTYkbzEyJGcxJHQxNzUzNjE3OTYxJGo2MCRsMCRoMA.." alt="Rainy" />
+    </div>
+  </div>
+
+  
+  <div class="swiper-pagination"></div>
+</div>
+</div>
+<section id="weather-section">
+  <div class="card">
+    <h2 class="intro">Check your city's weather instantly!</h2>
+
+    <div class="search">
+      <input type="text" placeholder="Enter city name" spellcheck="false">
+      <button><img src="images/search.png" alt="search"></button>
+    </div>
+<div id="aqi-box">
+      <h3>📡 Air Quality</h3>
+      <p id="aqi-text">Enter a city to view AQI</p>
+    </div>
+    <table id="pollutant-table">
+      <thead><tr><th>Pollutant</th><th>Value (µg/m³)</th></tr></thead>
+      <tbody id="pollutant-body"></tbody>
+    </table>
+    <div id="aqi-progress" style="width: 0%; background: green; height: 10px;"></div>
+   <h3 >5-Day Forecast</h3>
+    <div class="forecast" id="forecast"></div>
+    <div class="error"><p>Invalid city name</p></div>
+    <div class="weather">
+      <img src="images/rain.png" class="weather-icon" alt="weather icon">
+      <h1 class="temp">22°c</h1>
+      <h2 class="city">New York</h2>
+      <div class="details">
+        <div class="col">
+          <img src="images/humidity.png" alt="humidity">
+          <div><p class="humidity">50%</p><p>Humidity</p></div>
+        </div>
+        <div class="col">
+          <img src="images/wind.png" alt="wind speed">
+          <div><p class="wind">15 km/h</p><p>Wind Speed</p></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+  </section>
+  <section id="weather-news" class="news-section">
+  <h2>📰 Weather News & Alerts</h2>
+  <div id="news-container" class="news-container">
+    <!-- News articles will be injected here -->
+  </div>
+</section>
+
+<div class="about-detective-row">
+  <section id="about" class="about-section">
+    <h2>About WeatherWise 🌦️</h2>
+    <p>
+      WeatherWise is your intelligent weather companion, designed to help you plan your day with precision and confidence. 
+      Our platform combines accurate 5-day forecasts with real-time air quality insights to keep you informed and safe. 
+      Whether you're heading out for a morning run or planning a weekend trip, WeatherWise ensures you're always a step ahead of the skies.
+    </p>
+    <p>
+      We also bring a playful twist with our Weather Detective Game — test your forecasting skills and learn fun weather facts while you play!
+    </p>
+  </section>
+
+  <section id="detective" class="detective-section">
+    <h2>🕵️ Weather Detective</h2>
+    <div class="clue-box">
+      <p><strong>Temperature:</strong> <span id="clue-temp">--</span></p>
+      <p><strong>Weather:</strong> <span id="clue-weather">--</span></p>
+      <p><strong>Humidity:</strong> <span id="clue-humidity">--</span></p>
+      <p><strong>Wind Speed:</strong> <span id="clue-wind">--</span></p>
+    </div>
+    <input type="text" id="guess-input" placeholder="Guess the city..." />
+    <button onclick="checkGuess()">Check</button>
+    <p id="guess-result"></p>
+  </section>
+</div>
+ 
+
+  <script>
+    const apiKey = "d62b42a3ac8f95fe23d007c0bb4b7919";
+    const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric";
+
+    const searchBox = document.querySelector(".search input");
+    const searchBtn = document.querySelector(".search button");
+    const weatherIcon = document.querySelector(".weather-icon");
+
+    async function checkWeather(city) {
+      document.getElementById("aqi-text").innerHTML = "Fetching air quality...";
+      document.getElementById("pollutant-body").innerHTML = "";
+      document.getElementById("aqi-progress").style.width = "0%";
+
+      const response = await fetch(`${apiUrl}&q=${city}&appid=${apiKey}`);
+      if (response.status == 404) {
+        document.querySelector(".error").style.display = "block";
+        document.querySelector(".weather").style.display = "none";
+        document.getElementById("forecast").style.display = "none";
+        return;
+      }
+
+      const data = await response.json();
+
+      try {
+        if (!data.coord || !data.coord.lat || !data.coord.lon) {
+          throw new Error("Missing coordinates");
+        }
+
+        const lat = data.coord.lat;
+        const lon = data.coord.lon;
+
+        const airUrl = `https://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=${apiKey}`;
+        const airRes = await fetch(airUrl);
+        const airData = await airRes.json();
+
+        if (!airData.list || !airData.list[0]) {
+          throw new Error("No air quality data found.");
+        }
+
+        const aqiLevel = airData.list[0].main.aqi;
+        const aqiInfo = {
+          1: { level: "Good", color: "green" },
+          2: { level: "Fair", color: "yellow" },
+          3: { level: "Moderate", color: "orange" },
+          4: { level: "Poor", color: "red" },
+          5: { level: "Very Poor", color: "purple" }
+        };
+
+        const info = aqiInfo[aqiLevel];
+        document.getElementById("aqi-text").innerHTML =
+          `AQI: <span style="color:${info.color}; font-weight: bold;">${info.level} (${aqiLevel})</span>`;
+
+        const comps = airData.list[0].components;
+        const pollutantsHTML = `
+          <tr><td>CO</td><td>${comps.co}</td></tr>
+          <tr><td>NO₂</td><td>${comps.no2}</td></tr>
+          <tr><td>O₃</td><td>${comps.o3}</td></tr>
+          <tr><td>PM2.5</td><td>${comps.pm2_5}</td></tr>
+          <tr><td>PM10</td><td>${comps.pm10}</td></tr>
+          <tr><td>NH₃</td><td>${comps.nh3}</td></tr>
+        `;
+        document.getElementById("pollutant-body").innerHTML = pollutantsHTML;
+
+        const percent = (aqiLevel / 5) * 100;
+        document.getElementById("aqi-progress").style.width = `${percent}%`;
+        document.getElementById("aqi-progress").style.background = info.color;
+      } catch (error) {
+        console.error("Air Quality Error:", error);
+        document.getElementById("aqi-text").innerHTML = "Air quality data not available for this location.";
+        document.getElementById("pollutant-body").innerHTML = "";
+        document.getElementById("aqi-progress").style.width = "0%";
+      }
+
+      document.querySelector(".city").innerHTML = data.name;
+      document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°c";
+      document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+      document.querySelector(".wind").innerHTML = data.wind.speed + " km/h";
+      // In checkWeather()
+const conditin = data.weather[0].main;
+document.body.className = conditin.toLowerCase(); // then add styles in CSS
+
+
+      const condition = data.weather[0].main;
+      const icons = {
+        Clouds: "clouds.png",
+        Clear: "clear.png",
+        Rain: "rain.png",
+        Drizzle: "drizzle.png",
+        Mist: "mist.png"
+      };
+      weatherIcon.src = "images/" + (icons[condition] || "clouds.png");
+
+      document.querySelector(".error").style.display = "none";
+      document.querySelector(".weather").style.display = "block";
+      document.getElementById("forecast").style.display = "flex";
+      document.getElementById("forecast-heading").style.display = "block";
+
+      getForecast(city);
+
+    }
+
+    searchBtn.addEventListener("click", () => {
+      const city = searchBox.value.trim();
+      if (city) checkWeather(city);
+    });
+
+    searchBox.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") searchBtn.click();
+    });
+
+    async function getForecast(city) {
+      const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&units=metric&appid=${apiKey}`;
+      const res = await fetch(forecastUrl);
+      const data = await res.json();
+
+      let forecastHTML = "";
+      const daily = data.list.filter(item => item.dt_txt.includes("12:00:00"));
+
+      daily.forEach(day => {
+        const date = new Date(day.dt_txt).toLocaleDateString(undefined, { weekday: 'short' });
+        const icon = day.weather[0].icon;
+        const temp = Math.round(day.main.temp);
+        forecastHTML += `
+          <div class="forecast-card">
+            <p>${date}</p>
+            <img src="https://openweathermap.org/img/wn/${icon}@2x.png" alt="">
+            <p>${temp}°C</p>
+          </div>
+        `;
+      });
+
+      document.getElementById("forecast").innerHTML = forecastHTML;
+    }
+const gnewsApiKey = '48449854060909bfa0a56f7fa438e980';  // Replace with your actual GNews API key
+const newsContainer = document.getElementById('news-container');
+async function loadWeatherNews() {
+  const url = `https://gnews.io/api/v4/search?q=weather&lang=en&country=in&max=6&apikey=${gnewsApiKey}`;
+
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+
+    console.log("API Response:", data); // 👈 LOG THIS
+
+    if (!data.articles || !Array.isArray(data.articles)) {
+      newsContainer.innerHTML = `<p>⚠️ Failed to load news. Check API key or quota.</p>`;
+      return;
+    }
+
+    newsContainer.innerHTML = "";
+    data.articles.forEach(article => {
+      const articleHTML = `
+        <div class="news-article">
+          <img src="${article.image || 'images/news-placeholder.jpg'}" alt="news">
+          <div class="content">
+            <h3>${article.title}</h3>
+            <p>${article.description || "No description available."}</p>
+            <a href="${article.url}" target="_blank">Read more →</a>
+          </div>
+        </div>
+      `;
+      newsContainer.innerHTML += articleHTML;
+    });
+
+  } catch (error) {
+    console.error("Fetch error:", error);
+    newsContainer.innerHTML = `<p>❌ Failed to load news. Try again later.</p>`;
+  }
+}
+
+
+
+window.onload = loadWeatherNews;
+
+   
+
+    const detectiveCities = ["Delhi", "London", "Tokyo", "New York", "Paris", "Sydney", "Cairo", "Moscow", "Rio de Janeiro", "Beijing"];
+    let answerCity = "";
+
+    async function setupDetectiveGame() {
+      const randomCity = detectiveCities[Math.floor(Math.random() * detectiveCities.length)];
+      answerCity = randomCity.toLowerCase();
+
+      try {
+        const response = await fetch(
+          `https://api.openweathermap.org/data/2.5/weather?q=${randomCity}&appid=${apiKey}&units=metric`
+        );
+        if (!response.ok) throw new Error("City fetch failed");
+
+        const data = await response.json();
+        console.log(data);
+        document.getElementById("clue-temp").textContent = Math.round(data.main.temp) + "°C";
+        document.getElementById("clue-weather").textContent = data.weather[0].main;
+        document.getElementById("clue-humidity").textContent = data.main.humidity + "%";
+        document.getElementById("clue-wind").textContent = data.wind.speed + " km/h";
+      } catch (error) {
+        console.error("Detective error:", error);
+        setupDetectiveGame();
+      }
+    }
+
+
+    function checkGuess() {
+      const guess = document.getElementById("guess-input").value.trim().toLowerCase();
+      const result = document.getElementById("guess-result");
+
+      if (!guess) {
+        result.textContent = "Please enter a city name!";
+        result.style.color = "yellow";
+        return;
+      }
+
+      if (guess === answerCity) {
+        result.textContent = "🎉 Correct! You're a true weather detective!";
+        result.style.color = "lightgreen";
+      } else {
+        result.textContent = `❌ Nope! The correct city was ${answerCity.charAt(0).toUpperCase() + answerCity.slice(1)}.`;
+        result.style.color = "red";
+      }
+
+      setTimeout(setupDetectiveGame, 4000);
+      document.getElementById("guess-input").value = "";
+    }
+    window.addEventListener("scroll", () => {
+  const sections = [
+    document.getElementById("home"),
+    document.getElementById("weather-section"),
+       document.getElementById("weather-news"),
+   
+    document.getElementById("about-detective-row")
+  ];
+  const navLinks = document.querySelectorAll(".nav a");
+
+  let current = "home"; // Default to home
+
+  const scrollY = window.pageYOffset;
+
+  sections.forEach(section => {
+    if (!section) return;
+    const sectionTop = section.offsetTop - 80; // adjust offset for header height if needed
+    const sectionHeight = section.offsetHeight;
+    if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.remove("active");
+    if (link.getAttribute("href") === `#${current}`) {
+      link.classList.add("active");
+    }
+  });
+});
+ 
+
+
+
+    window.addEventListener("load", () => {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(async position => {
+          const { latitude, longitude } = position.coords;
+          const url = `${apiUrl}&lat=${latitude}&lon=${longitude}&appid=${apiKey}`;
+          const response = await fetch(url);
+          const data = await response.json();
+          checkWeather(data.name);
+        });
+      }
+
+      setupDetectiveGame();
+    });
+
+    setInterval(() => {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(async position => {
+          const { latitude, longitude } = position.coords;
+          const url = `${apiUrl}&lat=${latitude}&lon=${longitude}&appid=${apiKey}`;
+          const response = await fetch(url);
+          const data = await response.json();
+          checkWeather(data.name);
+        });
+      }
+    }, 300000);
+    
+  </script>
+
+ 
+
+  <footer id="footer" class="footer">
+    <p>Made with ❤️ by Akshaya | Weather data from OpenWeatherMap</p>
+  </footer>
+  <!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+  const swiper = new Swiper('.mySwiper', {
+    loop: true,
+    autoplay: {
+      delay: 5000,
+    },
+    effect: 'slide',
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+  });
+</script>
+<script>
+  // ...existing Swiper code...
+
+  // Logout button handler
+  document.getElementById("logoutBtn").addEventListener("click", function(e) {
+    e.preventDefault();
+       alert("Logout successful!");
+    window.location.href = "signup.html";
+  });
+</script>
+
+</body>
+</html>

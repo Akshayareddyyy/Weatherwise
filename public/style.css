@@ -1,0 +1,894 @@
+ *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+
+body {
+    background: linear-gradient(-45deg, #00feba, #5b548a, #5b8aff, #00d9ff);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+background-color: #1e1e2f;
+}
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.card{
+    width:90%;
+
+max-width:90%;
+background:linear-gradient(135deg, #00feba, #5b548a);
+color: #fff;
+margin: 100px auto 0;
+border-radius : 20px;
+padding: 40px 35px;
+text-align: center;
+}
+.search{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+.search input{
+    border:0;
+    outline:0;
+    background: #ebfffc;
+    color:#555;
+    padding:10px 25px;
+    height: 60px;
+    border-radius: 30px;
+    flex:1;
+    margin-right:16px;
+    font-size:18px;
+}
+.search button{
+    border:0;
+    outline:0;
+    background: #ebfffc;
+    border-radius:50%;
+    width:60px;
+    height:60px;
+    cursor:pointer;
+
+}
+.search  button img{
+    width:16px;
+   
+}
+.weather-icon{
+    width:170px;
+    margin-top:30px;
+}
+.weather h1{
+    font-size:80px;
+    font-weight:500;
+}
+.weather h2{
+    font-size:45px;
+    font-weight:400;
+    margin-top:-10px;
+}
+.details{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 0 20px;
+    margin-top:50px;
+}
+.col{
+    display:flex;
+    align-items: center;
+    text-align: left;
+}
+.col img{
+    width:40px;
+    margin-right:10px;
+}
+.humidity,.wind{
+    font-size: 28px;
+    margin-top: -6px;
+}
+.weather{
+    display: none;
+}
+.error{
+    text-align:left;
+    margin-left: 10px;
+    font-size:14px;
+    margin-top:10px;
+    display:none;
+} 
+@media (max-width: 768px) {
+    .card {
+        padding: 20px;
+    }
+    .search input {
+        font-size: 16px;
+    }
+    .weather h1 {
+        font-size: 50px;
+    }
+    .weather h2 {
+        font-size: 30px;
+    }
+}
+.forecast-heading {
+    margin-top: 30px;
+    font-size: 24px;
+    text-align: center;
+    color: white;
+    display: none; /* initially hidden */
+}
+
+body.light-mode .forecast-heading {
+    color: #7567a6;
+}
+
+.forecast {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    padding: 0 20px;
+}
+.forecast-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 10px;
+    color: white;
+    text-align: center;
+}
+.forecast-card img {
+    width: 50px;
+}
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: white;
+}
+
+body.light-mode {
+    background: linear-gradient(-45deg, #ffffff, #e0e0e0, #d1e0ff, #b0d9ff);
+    color: #333;
+}
+
+body.light-mode .card {
+    background: linear-gradient(135deg, #f5f5f5, #d0d0d0);
+    color: #333;
+}
+
+body.light-mode .search input,
+body.light-mode .search button {
+    background: #fff;
+    color: #333;
+}
+
+body.light-mode .forecast-card {
+    background: rgba(0, 0, 0, 0.1);
+}
+#forecast {
+    display: none;
+}
+/* Header Styles */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: rgba(0, 0, 0, 0.2);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.navbar .logo img {
+    height: 32px;
+    width: 32px;
+}
+
+.navbar nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #00feba;
+}
+
+body.light-mode .navbar {
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+}
+
+body.light-mode .navbar nav a {
+    color: #333;
+}
+
+body.light-mode .navbar nav a:hover {
+    color: #0077cc;
+}
+
+/* Intro text */
+.intro {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+body.light-mode .intro {
+    color: #333;
+}
+
+/* Footer */
+.footer {
+    margin-top: 50px;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    background: rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+}
+
+body.light-mode .footer {
+    color: #333;
+    background: rgba(255, 255, 255, 0.6);
+}
+.graph-section {
+    padding: 50px 20px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    margin: 30px auto;
+    width: 90%;
+    max-width: 900px;
+    color: white;
+}
+
+.graph-section h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.graph-note {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #ddd;
+}
+
+body.light-mode .graph-section {
+    background: rgba(255, 255, 255, 0.6);
+    color: #333;
+}
+
+body.light-mode .graph-note {
+    color: #555;
+}
+
+@keyframes fadeInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+body.light-mode .home-section {
+    background: rgba(255, 255, 255, 0.6);
+    color: #333;
+}
+
+body.light-mode .highlight-card {
+    background: rgba(0, 0, 0, 0.05);
+}
+html {
+    scroll-behavior: smooth;
+}
+.detective-section {
+  padding: 30px;
+  background: linear-gradient(to right, #020024, #090979, #00d4ff);
+  color: white;
+  text-align: center;
+  border-radius: 12px;
+  margin: 30px 0;
+}
+
+.clue-box {
+  margin: 20px auto;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 300px;
+}
+
+#guess-input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  width: 60%;
+  max-width: 300px;
+  margin: 10px 0;
+}
+
+#guess-result {
+  margin-top: 10px;
+  font-weight: bold;
+transition: all 0.3s ease;
+}
+
+
+#aqi-box {
+  margin-top: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 20px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  animation: fadeInUp 0.5s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+#aqi-box h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+#pollutant-table {
+  width: 100%;
+  margin-top: 15px;
+  border-collapse: collapse;
+  color: white;
+  font-size: 16px;
+}
+
+#pollutant-table th,
+#pollutant-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: left;
+}
+
+.aqi-bar {
+  margin-top: 10px;
+  height: 10px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#aqi-progress {
+  height: 100%;
+  transition: width 0.6s ease;
+}
+.detective-section {
+  padding: 40px 20px;
+  background: linear-gradient(to right, #2b5876, #4e4376);
+  border-radius: 15px;
+  color: white;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  margin: 60px auto;
+  max-width: 800px;
+}
+
+.clue-box {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 25px;
+  border-radius: 10px;
+  margin: 20px auto;
+  max-width: 400px;
+  font-size: 18px;
+  line-height: 1.6;
+  animation: fadeInUp 0.6s ease;
+}
+
+#guess-input {
+  padding: 12px;
+  font-size: 16px;
+  width: 60%;
+  max-width: 300px;
+  border-radius: 8px;
+  border: none;
+  margin: 10px auto;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.detective-section button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #00feba;
+  color: #222;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s;
+}
+
+.detective-section button:hover {
+  background-color: #00d1b2;
+}
+
+#guess-result {
+  margin-top: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+body.clear { background: linear-gradient(#fefcea, #f1da36); }
+body.rain { background: linear-gradient(#3a3a3a, #5a5a5a); }
+body.snow { background: linear-gradient(#c9d6ff, #e2e2e2); }
+body.fog { background: linear-gradient(#b0c4de, #d3d3d3); }
+body.thunderstorm { background: linear-gradient(#2c3e50, #4caf50); }
+body.drizzle { background: linear-gradient(#dfe9f3, #ffffff); }
+body.haze { background: linear-gradient(#f0e68c, #dcdcdc); }
+body.sand { background: linear-gradient(#f4a261, #e76f51); }
+body.squall { background: linear-gradient(#2c3e50, #34495a); }
+body.tornado { background: linear-gradient(#7f8c8d, #95a5a6); }
+body.clear .card, body.rain .card, body.snow .card, body.fog .card,
+body.thunderstorm .card, body.drizzle .card, body.haze .card,   
+body.sand .card, body.squall .card, body.tornado .card {
+    background: linear-gradient(135deg, #00feba, #5b548a);
+    color: #fff;
+}
+html {
+  scroll-behavior: smooth;
+}
+nav a.active {
+  color: #00ffba;
+  font-weight: bold;
+  border-bottom: 2px solid #00ffba;
+}
+/* Stylish Fonts & Animation for Home */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home-hero {
+  padding: 60px 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  color: #ffffff;
+
+  /* Animation */
+  animation: fadeSlideUp 1s ease-out both;
+}
+.about-section {
+  padding: 80px 20px;
+  background-color: #f4f9ff;
+  color: #333;
+  text-align: center;
+}
+
+.about-section h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #3366cc;
+}
+
+.about-section p {
+  max-width: 700px;
+  margin: 0 auto 20px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.swiper.weather-carousel {
+  width: 100vw;
+  height: 80vh;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.swiper-slide img {
+  width: 100%;
+  height: 80%;
+  object-fit: cover;
+  display: block;
+}
+
+.slide-caption {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 1.2rem;
+}
+.weather-carousel {
+      position: relative;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Overlay home content */
+.home-hero {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: black;
+  width:100%;
+  padding:0 2rem;
+  border-radius: 1rem;
+  z-index: 5;
+  max-width: 90%;
+  font-size: 1.3rem;
+}
+.home-hero h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+
+.home-hero p {
+  line-height: 1.2rem;
+}
+/* Move swiper dots inside the carousel */
+.swiper-pagination {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+}
+.swiper.weather-carousel {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.slide-caption {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 1.2rem;
+}
+.swiper.mySwiper.weather-carousel {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+.carousel-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+  color: #ffffff;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+  padding: 0 1rem;
+}
+
+.carousel-overlay h1 {
+  font-size: 3rem;
+  margin: 0;
+}
+
+.carousel-overlay p {
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+}
+.hero-button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #00bcd4;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 30px;
+  transition: background-color 0.3s ease;
+}
+
+.hero-button:hover {
+  background-color: #0097a7;
+}
+.news-section {
+  background: linear-gradient(to right, #6a85b6, #bac8e0); /* Stylish gradient */
+  padding: 60px 30px;
+  text-align: center;
+  color: #fff;
+}
+
+.news-section h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.news-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+.news-article {
+  width: 320px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.news-article:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+}
+
+.news-article img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.news-article .content {
+  padding: 20px;
+  text-align: left;
+}
+
+.news-article .content h3 {
+  font-size: 20px;
+  color: #333;
+  margin: 0 0 12px;
+  line-height: 1.3;
+}
+
+.news-article .content p {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.news-article .content a {
+  font-size: 14px;
+  color: #0077cc;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.news-article .content a:hover {
+  text-decoration: underline;
+}
+
+
+input {
+  margin: 10px;
+  padding: 10px;
+  width: 200px;
+}
+button {
+  padding: 10px 20px;
+  background-color: #3498db;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+/* Add to your style.css or <style> block */
+.nav a.active {
+  border-bottom: 2px solid #2f80ed;
+  color: #2f80ed;
+  font-weight: bold;
+}
+#detective {
+  min-height: 80vh;
+   margin-bottom: 100px;
+}
+/* News Section Modern Card Grid */
+.news-section {
+  background: linear-gradient(120deg, #3270b7 60%, #5283b4 100%);
+  padding: 60px 0 50px 0;
+  margin: 40px 0 0 0;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(44, 62, 80, 0.08);
+}
+
+.news-section h2 {
+  color: #2f80ed;
+  text-align: center;
+  margin-bottom: 36px;
+  letter-spacing: 1px;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.news-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.news-article {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(44, 62, 80, 0.10);
+  width: 320px;
+  min-width: 280px;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+  height: 420px; /* Ensures all cards are the same height */
+}
+
+.news-article:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 8px 28px rgba(44, 62, 80, 0.18);
+}
+
+.news-article img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+}
+
+.news-article .content {
+  flex: 1 1 auto;
+  padding: 18px 18px 10px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.news-article h3 {
+  font-size: 1.1rem;
+  margin: 0 0 10px 0;
+  color: #2f80ed;
+  font-weight: 600;
+  min-height: 48px;
+}
+
+.news-article p {
+  font-size: 0.97rem;
+  color: #444;
+  flex: 1 1 auto;
+  margin-bottom: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.news-article a {
+  color: #2f80ed;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 8px;
+  transition: color 0.2s;
+}
+
+.news-article a:hover {
+  text-decoration: underline;
+  color: #174ea6;
+}
+
+@media (max-width: 900px) {
+  .news-container {
+    gap: 18px;
+  }
+  .news-article {
+    width: 90vw;
+    max-width: 400px;
+    min-width: 220px;
+    height: 400px;
+  }
+}
+
+/* Animation keyframes */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animate the row container */
+.about-detective-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  margin: 40px auto;
+  max-width: 1400px;
+  padding: 0 20px;
+  opacity: 0;
+  animation: fadeSlideUp 1s ease-out 0.2s forwards;
+}
+
+/* Animate each section with a slight delay for a staggered effect */
+.about-section, .detective-section {
+  flex: 1 1 0;
+  min-width: 340px;
+  max-width: 48%;
+  box-sizing: border-box;
+  opacity: 0;
+  animation: fadeSlideUp 1s ease-out forwards;
+}
+
+.about-section {
+  animation-delay: 0.4s;
+}
+.detective-section {
+  animation-delay: 0.6s;
+}
+
+@media (max-width: 1000px) {
+  .about-detective-row {
+    flex-direction: column;
+    gap: 30px;
+  }
+  .about-section, .detective-section {
+    max-width: 100%;
+  }
+}
